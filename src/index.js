@@ -13,25 +13,25 @@ function createServer() {
     "prepare_video_prompt",
     {
       description: "Prepare cinematic AI video prompts",
-      inputSchema: z.object({
-        prompt: z.string(),
+      inputSchema: {
+        prompt: z.string().min(1).max(1500),
         style: z.enum([
           "cinematic",
           "2d-animation",
           "3d-animation",
           "documentary"
-        ]).default("cinematic"),
+        ]),
         aspect_ratio: z.enum([
           "16:9",
           "9:16",
           "1:1"
-        ]).default("16:9")
-      })
+        ])
+      }
     },
     async ({ prompt, style, aspect_ratio }) => ({
       content: [{
         type: "text",
-        text: `VIDEO PROMPT
+        text: `VIDEO PRODUCTION PROMPT
 
 Style: ${style}
 Aspect ratio: ${aspect_ratio}
